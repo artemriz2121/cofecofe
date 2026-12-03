@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { useReveal } from '../../hooks/useReveal';
+import { useReveal } from './useReveal';
 
 interface SectionProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
