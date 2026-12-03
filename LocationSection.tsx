@@ -1,28 +1,37 @@
-import { Section } from '../../components/layout/Section';
-import { SectionHeading } from '../../components/ui/SectionHeading';
-import { ArrowLink } from '../../components/ui/ArrowLink';
-import { brand } from '../../data/brand';
-import { YandexMapSlot } from '../../integrations/yandex-maps/YandexMapSlot';
+import { Section } from './Section';
+import { SectionHeading } from './SectionHeading';
+import { ArrowLink } from './ArrowLink';
+import { brand } from './brand';
+import { YandexMapSlot } from './YandexMapSlot';
 
 export function LocationSection() {
+  const phoneDigits = brand.phone.replace(/[^+\d]/g, '');
+
   return (
     <Section id="location" className="section location-section">
-      <SectionHeading index="07" eyebrow="ЗАГЛЯДЫВАЙТЕ" title="Мы рядом." description="До встречи — по адресу, во времени работы или на карте. Эти данные нужно заменить на подтверждённые." />
+      <SectionHeading index="07" eyebrow="ЗАГЛЯДЫВАЙТЕ" title="Будем рады встрече." description="Контактная информация появится здесь после подтверждения владельцем кофейни." />
       <div className="location-layout">
         <div className="location-details">
           <div className="location-detail">
             <span className="mono">АДРЕС</span>
-            <strong>{brand.address}</strong>
+            <strong>{brand.address || 'Адрес пока не указан'}</strong>
           </div>
           <div className="location-detail">
             <span className="mono">ЧАСЫ РАБОТЫ</span>
-            <strong>{brand.hours}</strong>
+            <strong>{brand.hours || 'Режим работы пока не указан'}</strong>
           </div>
           <div className="location-detail">
             <span className="mono">ТЕЛЕФОН</span>
-            <strong>{brand.phone}</strong>
+            {phoneDigits
+              ? <a href={`tel:${phoneDigits}`}>{brand.phone}</a>
+              : <strong>Телефон пока не указан</strong>}
           </div>
-          <ArrowLink href="https://yandex.ru/maps" target="_blank" rel="noreferrer">Открыть Яндекс Карты</ArrowLink>
+          {brand.email
+            ? <div className="location-detail"><span className="mono">ЭЛЕКТРОННАЯ ПОЧТА</span><a href={`mailto:${brand.email}`}>{brand.email}</a></div>
+            : null}
+          {brand.yandexMapsUrl
+            ? <ArrowLink href={brand.yandexMapsUrl} target="_blank" rel="noreferrer">Построить маршрут</ArrowLink>
+            : <span className="mono muted-placeholder">ССЫЛКА НА МАРШРУТ ПОЯВИТСЯ ПОСЛЕ УКАЗАНИЯ АДРЕСА</span>}
         </div>
         <YandexMapSlot />
       </div>
