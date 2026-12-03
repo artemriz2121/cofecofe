@@ -1,10 +1,10 @@
-/** Placeholder for an approved review widget or a future provider adapter. */
+/** Slot for an official provider widget or a permitted review adapter. */
 export function ReviewsSlot() {
   return (
     <div className="reviews-widget-placeholder" id="yandex-reviews-slot">
       <span className="mono">Y / REVIEWS</span>
-      <strong>Место для карточки отзывов</strong>
-      <p>Здесь появится виджет или безопасно подключённый источник отзывов Яндекс Карт.</p>
+      <strong>Место для виджета отзывов</strong>
+      <p>Подключите официальный способ отображения отзывов после получения ссылки или кода виджета от владельца карточки.</p>
       <span className="reviews-widget-placeholder__status mono">ИНТЕГРАЦИЯ НЕ ПОДКЛЮЧЕНА</span>
     </div>
   );
