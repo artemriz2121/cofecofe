@@ -4,6 +4,7 @@ export interface Promotion {
   title: string;
   description: string;
   note: string;
+  isDemo: boolean;
 }
 
 export interface MenuItem {
@@ -30,5 +31,5 @@ export interface GalleryItem {
 export interface FooterGroup {
   id: string;
   title: string;
-  links: Array<{ label: string; href: string }>;
+  links: Array<{ label: string; href?: string }>;
 }
