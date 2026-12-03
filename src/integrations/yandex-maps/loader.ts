@@ -4,8 +4,9 @@ let apiPromise: Promise<void> | undefined;
 
 /** Load Yandex Maps JS API v3 once and wait for ymaps3.ready before resolving. */
 export function loadYandexMaps({ apiKey, lang = 'ru_RU' }: YandexMapOptions): Promise<void> {
-  if (!apiKey) return Promise.reject(new Error('Не задан VITE_YANDEX_MAPS_API_KEY'));
-  if (window.ymaps3) return window.ymaps3.ready;
+  const existingApi = window.ymaps3;
+  if (!apiKey && !existingApi) return Promise.reject(new Error('Не задан VITE_YANDEX_MAPS_API_KEY'));
+  if (existingApi) return existingApi.ready;
   if (apiPromise) return apiPromise;
 
   const params = new URLSearchParams({ apikey: apiKey, lang });
@@ -15,8 +16,9 @@ export function loadYandexMaps({ apiKey, lang = 'ru_RU' }: YandexMapOptions): Pr
     let script = document.querySelector<HTMLScriptElement>('script[data-yandex-maps-v3="true"]');
     const onLoad = async () => {
       try {
-        if (!window.ymaps3) throw new Error('Скрипт загружен, но ymaps3 не найден');
-        await window.ymaps3.ready;
+        const api = window.ymaps3;
+        if (!api) throw new Error('Скрипт загружен, но ymaps3 не найден');
+        await api.ready;
         resolve();
       } catch (error) {
         reject(error);
