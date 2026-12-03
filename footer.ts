@@ -1,4 +1,4 @@
-import type { FooterGroup } from '../types/content';
+import type { FooterGroup } from './content';
 
 export const footerGroups: FooterGroup[] = [
   {
@@ -7,6 +7,7 @@ export const footerGroups: FooterGroup[] = [
     links: [
       { label: 'О кофейне', href: '#about' },
       { label: 'Атмосфера', href: '#gallery' },
+      { label: 'Контакты', href: '#location' },
       { label: 'Как добраться', href: '#location' },
     ],
   },
@@ -15,7 +16,8 @@ export const footerGroups: FooterGroup[] = [
     title: 'МЕНЮ',
     links: [
       { label: 'Кофе и напитки', href: '#menu' },
-      { label: 'Еда и десерты', href: '#menu' },
+      { label: 'Горячие блюда', href: '#menu' },
+      { label: 'Выпечка и десерты', href: '#menu' },
       { label: 'Акции', href: '#promotions' },
     ],
   },
@@ -23,18 +25,20 @@ export const footerGroups: FooterGroup[] = [
     id: 'legal',
     title: 'ПРАВОВАЯ ИНФОРМАЦИЯ',
     links: [
-      { label: 'Политика конфиденциальности', href: '#legal' },
-      { label: 'Обработка персональных данных', href: '#legal' },
-      { label: 'Пользовательское соглашение', href: '#legal' },
+      { label: 'Политика конфиденциальности' },
+      { label: 'Обработка персональных данных' },
+      { label: 'Пользовательское соглашение' },
+      { label: 'Публичная оферта' },
     ],
   },
   {
     id: 'contact',
     title: 'СВЯЗЬ',
     links: [
-      { label: 'Контакты', href: '#location' },
-      { label: 'Социальные сети', href: '#social' },
-      { label: 'Обратная связь', href: '#contact' },
+      { label: 'Телефон — не указан' },
+      { label: 'Электронная почта — не указана' },
+      { label: 'Социальные сети — не подключены' },
+      { label: 'Обратная связь — не подключена' },
     ],
   },
 ];
