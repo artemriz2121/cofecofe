@@ -1,47 +1,47 @@
-import type { MenuCategory } from '../types/content';
+import type { MenuCategory } from './content';
 
-// Демонстрационные позиции. Перед публикацией заменить реальными названиями,
-// составом, аллергенами и ценами из утверждённого меню заведения.
+// Демонстрационные позиции. Перед публикацией заменить подтверждённым меню,
+// составом, аллергенами и ценами конкретного заведения.
 export const menuCategories: MenuCategory[] = [
   {
     id: 'coffee',
     label: 'Кофе',
-    note: 'Эспрессо, молоко и несколько способов заваривания.',
+    note: 'Пример структуры кофейной карты — не фактическое меню.',
     items: [
-      { id: 'espresso', name: 'Эспрессо', description: 'Короткий, плотный, без лишних слов', price: 180 },
+      { id: 'espresso', name: 'Эспрессо', description: 'Короткий кофейный напиток', price: 180 },
       { id: 'americano', name: 'Американо', description: 'Эспрессо и горячая вода', price: 210 },
-      { id: 'cappuccino', name: 'Капучино', description: 'Двойной эспрессо, молоко', price: 260, marker: 'ЧАСТО ВЫБИРАЮТ' },
-      { id: 'flat-white', name: 'Флэт уайт', description: 'Выразительный кофе с тонким слоем молока', price: 290 },
+      { id: 'cappuccino', name: 'Капучино', description: 'Эспрессо и молоко', price: 260, marker: 'ПРИМЕР' },
+      { id: 'flat-white', name: 'Флэт уайт', description: 'Кофейный напиток с молоком', price: 290 },
     ],
   },
   {
     id: 'tea',
     label: 'Чай и другое',
-    note: 'Тёплые напитки и то, что берут без кофеина.',
+    note: 'Пример категории — ассортимент необходимо уточнить.',
     items: [
-      { id: 'earl-grey', name: 'Эрл грей', description: 'Чёрный чай с бергамотом', price: 240 },
-      { id: 'herbal', name: 'Травяной сбор', description: 'Состав уточняется у бариста', price: 250 },
-      { id: 'cocoa', name: 'Какао', description: 'Какао на молоке', price: 280 },
+      { id: 'earl-grey', name: 'Эрл грей', description: 'Пример позиции', price: 240 },
+      { id: 'herbal', name: 'Травяной сбор', description: 'Состав не подтверждён', price: 250 },
+      { id: 'cocoa', name: 'Какао', description: 'Пример позиции', price: 280 },
     ],
   },
   {
     id: 'hot',
-    label: 'Горячее',
-    note: 'Полноценные блюда для неспешного обеда.',
+    label: 'Горячие блюда',
+    note: 'Пример категории — блюда и состав не подтверждены.',
     items: [
-      { id: 'omelette', name: 'Омлет с зеленью', description: 'Яйца, зелень, тост', price: 390 },
-      { id: 'soup', name: 'Суп дня', description: 'Спросите, что сегодня в кастрюле', price: 360 },
-      { id: 'toast', name: 'Тёплый тост', description: 'Хлеб, сезонная начинка, салат', price: 420 },
+      { id: 'omelette', name: 'Омлет', description: 'Пример позиции', price: 390 },
+      { id: 'soup', name: 'Суп дня', description: 'Пример позиции', price: 360 },
+      { id: 'toast', name: 'Тёплый тост', description: 'Пример позиции', price: 420 },
     ],
   },
   {
     id: 'desserts',
     label: 'Выпечка и десерты',
-    note: 'К небольшому перерыву или ещё одной чашке.',
+    note: 'Пример категории — наличие необходимо подтвердить.',
     items: [
-      { id: 'croissant', name: 'Круассан', description: 'Классический, с хрустящей корочкой', price: 210 },
-      { id: 'cheesecake', name: 'Чизкейк', description: 'Десерт дня', price: 320 },
-      { id: 'cookie', name: 'Печенье', description: 'Небольшая сладкая пауза', price: 150 },
+      { id: 'croissant', name: 'Круассан', description: 'Пример позиции', price: 210 },
+      { id: 'cheesecake', name: 'Чизкейк', description: 'Пример позиции', price: 320 },
+      { id: 'cookie', name: 'Печенье', description: 'Пример позиции', price: 150 },
     ],
   },
 ];
