@@ -1,9 +1,9 @@
-import { footerGroups } from '../../data/footer';
-import { brand } from '../../data/brand';
+import { footerGroups } from './footer';
+import { brand } from './brand';
 
 export function InfoFooter() {
   return (
-    <footer className="site-footer" id="legal">
+    <footer className="site-footer">
       <div className="site-footer__top">
         <a className="footer-brand" href="#top">
           <span>{brand.name}</span>
@@ -17,7 +17,9 @@ export function InfoFooter() {
           <div className="footer-group" key={group.id}>
             <h2 className="mono">{group.title}</h2>
             {group.links.map((link) => (
-              <a key={`${group.id}-${link.label}`} href={link.href}>{link.label}</a>
+              link.href
+                ? <a key={`${group.id}-${link.label}`} href={link.href}>{link.label}</a>
+                : <span className="footer-group__placeholder" key={`${group.id}-${link.label}`} aria-disabled="true">{link.label}</span>
             ))}
           </div>
         ))}
@@ -25,7 +27,7 @@ export function InfoFooter() {
 
       <div className="site-footer__bottom mono">
         <span>© {new Date().getFullYear()} {brand.name}</span>
-        <span>ИНФОРМАЦИЯ И ССЫЛКИ — ЗАГЛУШКИ</span>
+        <span>ДЕМОНСТРАЦИОННАЯ ВЕРСИЯ · ДАННЫЕ НЕ УКАЗАНЫ</span>
         <a href="#top">НАВЕРХ ↑</a>
       </div>
     </footer>
