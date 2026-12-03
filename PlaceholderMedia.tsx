@@ -1,12 +1,17 @@
 interface PlaceholderMediaProps {
   label: string;
+  alt?: string;
   className?: string;
   number?: string;
 }
 
-export function PlaceholderMedia({ label, className = '', number }: PlaceholderMediaProps) {
+export function PlaceholderMedia({ label, alt, className = '', number }: PlaceholderMediaProps) {
   return (
-    <div className={`placeholder-media ${className}`} role="img" aria-label={`${label}. Временная заглушка изображения`}>
+    <div
+      className={`placeholder-media ${className}`}
+      role="img"
+      aria-label={alt ?? `${label}. Временная заглушка изображения`}
+    >
       <span className="placeholder-media__mark" aria-hidden="true">{number ?? '—'}</span>
       <span className="placeholder-media__label mono">{label}</span>
       <span className="placeholder-media__note mono">ФОТО БУДЕТ ДОБАВЛЕНО</span>
