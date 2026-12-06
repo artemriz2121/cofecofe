@@ -25,16 +25,13 @@ export function SiteHeader() {
     <header className="site-header">
       <a className="brand-lockup" href="#top" aria-label={siteName + ', на главную'} onClick={() => setMenuOpen(false)}>
         <span className="brand-lockup__symbol" aria-hidden="true">{siteName.slice(0, 1)}</span>
-        <span className="brand-lockup__text">
-          <strong>{siteName}</strong>
-          <small>{brand.descriptor}</small>
-        </span>
+        <span className="brand-lockup__text"><strong>{siteName}</strong></span>
       </a>
       <button ref={menuButtonRef} className="site-menu-toggle" type="button"
         aria-controls="primary-navigation" aria-expanded={menuOpen}
         aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
         onClick={() => setMenuOpen((open) => !open)}>
-        <span className="site-menu-toggle__label">{menuOpen ? 'ЗАКРЫТЬ' : 'МЕНЮ'}</span>
+        <span className="site-menu-toggle__label">{menuOpen ? 'Закрыть' : 'Меню'}</span>
         <span className={'site-menu-toggle__icon' + (menuOpen ? ' is-open' : '')} aria-hidden="true"><span /><span /></span>
       </button>
       <nav className={'site-nav' + (menuOpen ? ' is-open' : '')} id="primary-navigation"
