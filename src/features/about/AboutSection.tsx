@@ -11,9 +11,9 @@ export function AboutSection() {
   const detail = typeof settings?.about_detail === 'string' && settings.about_detail
     ? settings.about_detail : brand.aboutDetail;
   const facts = [
-    { id: 'coffee', label: settings?.about_fact_1 || brand.facts[0].label },
-    { id: 'food', label: settings?.about_fact_2 || brand.facts[1].label },
-    { id: 'place', label: settings?.about_fact_3 || brand.facts[2].label },
+    { id: 'coffee', label: String(settings?.about_fact_1 || brand.facts[0].label) },
+    { id: 'food', label: String(settings?.about_fact_2 || brand.facts[1].label) },
+    { id: 'place', label: String(settings?.about_fact_3 || brand.facts[2].label) },
   ].filter((fact) => fact.label.trim() && !/уточнить/i.test(fact.label));
 
   return (
@@ -29,7 +29,7 @@ export function AboutSection() {
         <div className="about-facts" aria-label="Информация о кофейне">
           {facts.map((fact) => (
             <div className="about-facts__item" key={fact.id}>
-              <strong>{String(fact.label)}</strong>
+              <strong>{fact.label}</strong>
             </div>
           ))}
         </div>
