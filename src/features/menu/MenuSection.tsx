@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { Section } from '../../components/layout/Section';
 import { SectionHeading } from '../../components/ui/SectionHeading';
+import { RemoteImage } from '../../components/ui/RemoteImage';
 import { brand } from '../../data/brand';
-import { fetchMenuFromGoogleSheets, MENU_REFRESH_INTERVAL_MS } from '../../integrations/google-sheets/menu';
+import { useCms } from '../../integrations/google-sheets/CmsProvider';
+import { toMenuCategories } from '../../integrations/google-sheets/menu';
 import type { MenuCategory } from '../../types/content';
 
 const priceFormatter = new Intl.NumberFormat('ru-RU', {
@@ -12,49 +14,19 @@ const priceFormatter = new Intl.NumberFormat('ru-RU', {
 });
 
 export function MenuSection() {
-  const [menuCategories, setMenuCategories] = useState<MenuCategory[] | null>(null);
+  const { data, isLoading, error } = useCms();
+  const menuCategories: MenuCategory[] | null = data
+    ? toMenuCategories(data.categories, data.menu)
+    : null;
   const [activeCategory, setActiveCategory] = useState('');
-  const [isInitialLoadFailed, setIsInitialLoadFailed] = useState(false);
-  const hasLoadedMenu = useRef(false);
 
-  useEffect(() => {
-    let isMounted = true;
-
-    const refreshMenu = async () => {
-      const freshCategories = await fetchMenuFromGoogleSheets();
-      if (!isMounted) return;
-
-      if (!freshCategories) {
-        // Keep already-loaded live data during background refresh failures.
-        if (!hasLoadedMenu.current) setIsInitialLoadFailed(true);
-        return;
-      }
-
-      hasLoadedMenu.current = true;
-      setIsInitialLoadFailed(false);
-      setMenuCategories(freshCategories);
-      setActiveCategory((current) =>
-        freshCategories.some((category) => category.id === current)
-          ? current
-          : freshCategories[0]?.id ?? current,
-      );
-    };
-
-    void refreshMenu();
-    const intervalId = window.setInterval(() => void refreshMenu(), MENU_REFRESH_INTERVAL_MS);
-
-    return () => {
-      isMounted = false;
-      window.clearInterval(intervalId);
-    };
-  }, []);
-
-  const currentCategory = menuCategories?.find((category) => category.id === activeCategory) ?? menuCategories?.[0];
+  const currentCategory = menuCategories?.find((category) => category.id === activeCategory)
+    ?? menuCategories?.[0];
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const categories = menuCategories ?? [];
-    if (categories.length === 0) return;
-    const currentIndex = categories.findIndex((category) => category.id === activeCategory);
+    if (!categories.length) return;
+    const currentIndex = categories.findIndex((category) => category.id === (currentCategory?.id ?? activeCategory));
     let nextIndex = currentIndex;
     if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % categories.length;
     else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + categories.length) % categories.length;
@@ -87,9 +59,10 @@ export function MenuSection() {
               <div className="menu-tabs" role="tablist" aria-label="Категории меню" onKeyDown={handleTabKeyDown}>
                 {menuCategories.map((category) => (
                   <button key={category.id} type="button" role="tab" id={'tab-' + category.id}
-                    aria-selected={activeCategory === category.id} aria-controls="menu-panel"
-                    tabIndex={activeCategory === category.id ? 0 : -1}
-                    className={activeCategory === category.id ? 'is-active' : ''}
+                    aria-selected={(currentCategory?.id ?? activeCategory) === category.id}
+                    aria-controls="menu-panel"
+                    tabIndex={(currentCategory?.id ?? activeCategory) === category.id ? 0 : -1}
+                    className={(currentCategory?.id ?? activeCategory) === category.id ? 'is-active' : ''}
                     onClick={() => setActiveCategory(category.id)}>
                     {category.label}
                   </button>
@@ -101,6 +74,7 @@ export function MenuSection() {
                   <div className="menu-items">
                     {currentCategory.items.map((item) => (
                       <article className="menu-item" key={item.id}>
+                        {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.imageAlt} label={item.name} className="menu-item__image" />}
                         <div className="menu-item__copy">
                           <div className="menu-item__title-line">
                             <h4>{item.name}</h4>
@@ -120,9 +94,9 @@ export function MenuSection() {
         </>
       ) : (
         <p className="content-disclaimer content-disclaimer--dark mono" role="status" aria-live="polite">
-          {menuCategories && menuCategories.length === 0
+          {data && menuCategories?.length === 0
             ? 'МЕНЮ ПОКА ПУСТО · ПОЗИЦИИ НЕ ДОБАВЛЕНЫ В GOOGLE SHEETS'
-            : isInitialLoadFailed
+            : error && !isLoading
               ? 'МЕНЮ ВРЕМЕННО НЕДОСТУПНО · ПОВТОРНАЯ ПОПЫТКА АВТОМАТИЧЕСКИ ЧЕРЕЗ 60 СЕКУНД'
               : 'ЗАГРУЗКА АКТУАЛЬНОГО МЕНЮ…'}
         </p>
