@@ -25,11 +25,8 @@ interface ApiMenuItem {
 }
 
 interface MenuApiResponse {
-  success: boolean;
-  // Apps Script returns these fields at the response root, not inside a data object.
-  categories?: unknown;
-  menu?: unknown;
-  message?: string;
+  categories: unknown[];
+  menu: unknown[];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -51,8 +48,8 @@ function isApiMenuItem(value: unknown): value is ApiMenuItem {
 }
 
 function toMenuCategories(payload: MenuApiResponse): MenuCategory[] {
-  const categories = (payload.categories as unknown[]).filter(isApiCategory);
-  const items = (payload.menu as unknown[]).filter(isApiMenuItem);
+  const categories = payload.categories.filter(isApiCategory);
+  const items = payload.menu.filter(isApiMenuItem);
 
   return categories
     .filter((category) => category.is_active !== false)
@@ -93,15 +90,27 @@ export async function fetchMenuFromGoogleSheets(): Promise<MenuCategory[] | null
     if (!response.ok) throw new Error('Google Sheets API: HTTP ' + response.status);
 
     const payload = (await response.json()) as unknown;
-    if (!isRecord(payload) || payload.success !== true
-      || !Array.isArray(payload.categories) || !Array.isArray(payload.menu)) {
+    if (!isRecord(payload) || payload.success !== true) {
       const message = isRecord(payload) && typeof payload.message === 'string'
         ? payload.message
         : 'ответ не соответствует ожидаемой структуре';
       throw new Error('Google Sheets API: ' + message);
     }
 
-    return toMenuCategories(payload as unknown as MenuApiResponse);
+    // Apps Script currently wraps the menu payload in "data".
+    // Keep root-level support for older deployments of the endpoint.
+    const data = isRecord(payload.data) ? payload.data : payload;
+    if (!Array.isArray(data.categories) || !Array.isArray(data.menu)) {
+      const message = typeof data.message === 'string'
+        ? data.message
+        : 'в ответе отсутствуют массивы data.categories и data.menu';
+      throw new Error('Google Sheets API: ' + message);
+    }
+
+    return toMenuCategories({
+      categories: data.categories,
+      menu: data.menu,
+    });
   } catch (error) {
     console.error('[Cofecofe] Не удалось обновить меню из Google Sheets:', error);
     return null;
