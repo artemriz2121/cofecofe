@@ -1,24 +1,62 @@
 :root {
   color-scheme: light;
+
+  /* Color roles */
   --paper: #f2eee7;
   --paper-deep: #e8e1d6;
   --ink: #25231f;
   --ink-soft: #625e56;
-  --ink-faint: #8c867c;
+  --ink-faint: #716b62;
   --line: rgba(37, 35, 31, 0.18);
-  --accent: #b84b35;
+  --accent: #ad432f;
   --accent-dark: #8f3526;
   --olive: #73765c;
   --surface-dark: #2b2a25;
   --white: #fffdf8;
+  --text-on-dark: #e8e1d6;
+  --text-muted-on-dark: rgba(242, 238, 231, 0.72);
+  --line-on-dark: rgba(242, 238, 231, 0.2);
 
+  /* Typography */
   --font-sans: 'Manrope', 'Arial', sans-serif;
   --font-mono: 'DM Mono', 'Courier New', monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.75rem;
+  --text-section: clamp(2.25rem, 5.2vw, 4.5rem);
+  --text-hero: clamp(3rem, 8.2vw, 7rem);
 
+  /* Layout and spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
   --page-gutter: clamp(20px, 5.4vw, 88px);
   --content-max: 1440px;
   --header-height: 82px;
   --section-space: clamp(76px, 10.5vw, 156px);
+
+  /* Shape, motion and elevation */
+  --radius-xs: 3px;
   --radius-small: 4px;
+  --radius-card: 6px;
+  --radius-pill: 999px;
+  --control-height: 44px;
+  --shadow-soft: 0 5px 20px rgba(37, 35, 31, 0.08);
   --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 220ms;
+  --duration-reveal: 680ms;
+  --z-grain: 20;
+  --z-header: 30;
+  --z-overlay: 100;
 }
