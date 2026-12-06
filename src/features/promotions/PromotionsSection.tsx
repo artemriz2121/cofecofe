@@ -28,9 +28,11 @@ export function PromotionsSection() {
         description="Актуальные предложения кофейни." />
       {showPromotions && (
         <>
-          {!data && (isLoading || error)
+          {!data && isLoading
             ? <p className="content-disclaimer mono">ЗАГРУЗКА ПРЕДЛОЖЕНИЙ…</p>
-            : promotions.length === 0
+            : !data && error
+              ? <p className="content-disclaimer mono" role="status">ПРЕДЛОЖЕНИЯ ВРЕМЕННО НЕДОСТУПНЫ · ПОВТОРНАЯ ПОПЫТКА АВТОМАТИЧЕСКИ</p>
+              : promotions.length === 0
               ? <p className="content-disclaimer mono">СЕЙЧАС НЕТ ДЕЙСТВУЮЩИХ ПРЕДЛОЖЕНИЙ</p>
               : <div className="promotion-list">
                 {promotions.map((promotion, index) => (
