@@ -6,10 +6,9 @@ interface RemoteImageProps {
   alt?: string;
   label: string;
   className?: string;
-  number?: string;
 }
 
-export function RemoteImage({ src, alt, label, className = '', number }: RemoteImageProps) {
+export function RemoteImage({ src, alt, label, className = '' }: RemoteImageProps) {
   const [failedUrl, setFailedUrl] = useState('');
 
   useEffect(() => {
@@ -17,7 +16,7 @@ export function RemoteImage({ src, alt, label, className = '', number }: RemoteI
   }, [src]);
 
   if (!src || failedUrl === src) {
-    return <PlaceholderMedia label={label} alt={alt} number={number} className={className} />;
+    return <PlaceholderMedia label={label} alt={alt} className={className} />;
   }
 
   return (
