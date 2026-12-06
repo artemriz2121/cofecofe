@@ -17,24 +17,22 @@ export function LocationSection() {
 
   return (
     <Section id="location" className="section location-section">
-      <SectionHeading index="07" eyebrow="ЗАГЛЯДЫВАЙТЕ" title="Будем рады встрече."
-        description="Контактная информация кофейни." />
+      <SectionHeading title="Будем рады встрече." />
       <div className="location-layout">
         <div className="location-details">
-          <div className="location-detail">
-            <span className="mono">АДРЕС</span><strong>{address || 'Адрес пока не указан'}</strong>
-          </div>
-          <div className="location-detail">
-            <span className="mono">ЧАСЫ РАБОТЫ</span><strong>{hours || 'Режим работы пока не указан'}</strong>
-          </div>
-          <div className="location-detail">
-            <span className="mono">ТЕЛЕФОН</span>
-            {phoneDigits ? <a href={'tel:' + phoneDigits}>{phone}</a> : <strong>Телефон пока не указан</strong>}
-          </div>
-          {email && <div className="location-detail"><span className="mono">ЭЛЕКТРОННАЯ ПОЧТА</span><a href={'mailto:' + email}>{email}</a></div>}
-          {mapUrl
-            ? <ArrowLink href={mapUrl} target="_blank" rel="noreferrer">Построить маршрут</ArrowLink>
-            : <span className="mono muted-placeholder">ССЫЛКА НА МАРШРУТ ПОЯВИТСЯ ПОСЛЕ УКАЗАНИЯ АДРЕСА</span>}
+          {address && <div className="location-detail">
+            <span>Адрес</span><strong>{address}</strong>
+          </div>}
+          {hours && <div className="location-detail">
+            <span>Часы работы</span><strong>{hours}</strong>
+          </div>}
+          {phoneDigits && <div className="location-detail">
+            <span>Телефон</span><a href={'tel:' + phoneDigits}>{phone}</a>
+          </div>}
+          {email && <div className="location-detail">
+            <span>Электронная почта</span><a href={'mailto:' + email}>{email}</a>
+          </div>}
+          {mapUrl && <ArrowLink href={mapUrl} target="_blank" rel="noreferrer">Построить маршрут</ArrowLink>}
         </div>
         <YandexMapSlot />
       </div>
