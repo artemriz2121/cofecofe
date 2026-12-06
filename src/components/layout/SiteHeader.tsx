@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { brand } from '../../data/brand';
+import { useCms } from '../../integrations/google-sheets/CmsProvider';
 
 const navigation = [
   { label: 'О нас', href: '#about' },
@@ -12,6 +13,8 @@ const navigation = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { data } = useCms();
+  const siteName = data?.settings.site_title || data?.contacts.name || brand.name;
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -20,33 +23,23 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <a className="brand-lockup" href="#top" aria-label={brand.name + ', на главную'} onClick={() => setMenuOpen(false)}>
-        <span className="brand-lockup__symbol" aria-hidden="true">{brand.name.slice(0, 1)}</span>
+      <a className="brand-lockup" href="#top" aria-label={siteName + ', на главную'} onClick={() => setMenuOpen(false)}>
+        <span className="brand-lockup__symbol" aria-hidden="true">{siteName.slice(0, 1)}</span>
         <span className="brand-lockup__text">
-          <strong>{brand.name}</strong>
+          <strong>{siteName}</strong>
           <small>{brand.descriptor}</small>
         </span>
       </a>
-      <button
-        ref={menuButtonRef}
-        className="site-menu-toggle"
-        type="button"
-        aria-controls="primary-navigation"
-        aria-expanded={menuOpen}
+      <button ref={menuButtonRef} className="site-menu-toggle" type="button"
+        aria-controls="primary-navigation" aria-expanded={menuOpen}
         aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
+        onClick={() => setMenuOpen((open) => !open)}>
         <span className="site-menu-toggle__label">{menuOpen ? 'ЗАКРЫТЬ' : 'МЕНЮ'}</span>
         <span className={'site-menu-toggle__icon' + (menuOpen ? ' is-open' : '')} aria-hidden="true"><span /><span /></span>
       </button>
-      <nav
-        className={'site-nav' + (menuOpen ? ' is-open' : '')}
-        id="primary-navigation"
+      <nav className={'site-nav' + (menuOpen ? ' is-open' : '')} id="primary-navigation"
         aria-label="Основная навигация"
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') closeMenu();
-        }}
-      >
+        onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }}>
         {navigation.map((item) => (
           <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
         ))}
