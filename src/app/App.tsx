@@ -7,11 +7,13 @@ import { MenuSection } from '../features/menu/MenuSection';
 import { ReviewsSection } from '../features/reviews/ReviewsSection';
 import { LocationSection } from '../features/location/LocationSection';
 import { InfoFooter } from '../features/footer/InfoFooter';
-import { CmsProvider } from '../integrations/google-sheets/CmsProvider';
+import { CmsProvider, useCms } from '../integrations/google-sheets/CmsProvider';
 
-export default function App() {
+function AppContent() {
+  const { data } = useCms();
+
   return (
-    <CmsProvider>
+    <>
       <a className="skip-link" href="#content">Перейти к содержимому</a>
       <SiteHeader />
       <main id="content">
@@ -20,10 +22,18 @@ export default function App() {
         <PromotionsSection />
         <GallerySection />
         <MenuSection />
-        <ReviewsSection />
+        {data?.settings.show_reviews !== false && <ReviewsSection />}
         <LocationSection />
       </main>
       <InfoFooter />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <CmsProvider>
+      <AppContent />
     </CmsProvider>
   );
 }
