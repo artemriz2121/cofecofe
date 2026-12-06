@@ -6,41 +6,44 @@ export function InfoFooter() {
   const { data } = useCms();
   const contacts = data?.contacts;
   const siteName = data?.settings.site_title || contacts?.name || brand.name;
-  const groups = footerGroups.map((group) => group.id !== 'contact' ? group : ({
-    ...group,
-    links: [
-      { label: contacts?.phone || 'Телефон — не указан', href: contacts?.phone ? 'tel:' + contacts.phone.replace(/[^+\d]/g, '') : undefined },
-      { label: contacts?.email || 'Электронная почта — не указана', href: contacts?.email ? 'mailto:' + contacts.email : undefined },
-      { label: contacts?.instagram || contacts?.telegram || contacts?.vk || 'Социальные сети — не подключены',
-        href: contacts?.instagram || contacts?.telegram || contacts?.vk || undefined },
-      { label: contacts?.address || 'Адрес — не указан', href: contacts?.map_url || undefined },
-    ],
-  }));
+  const contactLinks = [
+    contacts?.phone && { label: contacts.phone, href: 'tel:' + contacts.phone.replace(/[^+\d]/g, '') },
+    contacts?.email && { label: contacts.email, href: 'mailto:' + contacts.email },
+    (contacts?.instagram || contacts?.telegram || contacts?.vk) && {
+      label: 'Социальные сети',
+      href: contacts.instagram || contacts.telegram || contacts.vk,
+    },
+    contacts?.address && contacts?.map_url && { label: contacts.address, href: contacts.map_url },
+  ].filter((link): link is { label: string; href: string } => Boolean(link));
+
+  const groups = footerGroups
+    .map((group) => ({
+      ...group,
+      links: group.id === 'contact' ? contactLinks : group.links,
+    }))
+    .map((group) => ({ ...group, links: group.links.filter((link) => Boolean(link.href)) }))
+    .filter((group) => group.links.length > 0);
 
   return (
     <footer className="site-footer">
       <div className="site-footer__top">
-        <a className="footer-brand" href="#top">
-          <span>{siteName}</span><small>{brand.descriptor}</small>
-        </a>
-        <p>Кофе, еда и немного времени<br />на себя.</p>
+        <a className="footer-brand" href="#top"><span>{siteName}</span></a>
       </div>
-      <div className="footer-groups">
-        {groups.map((group) => (
-          <div className="footer-group" key={group.id}>
-            <h2 className="mono">{group.title}</h2>
-            {group.links.map((link) => (
-              link.href
-                ? <a key={group.id + '-' + link.label} href={link.href}>{link.label}</a>
-                : <span className="footer-group__placeholder" key={group.id + '-' + link.label} aria-disabled="true">{link.label}</span>
-            ))}
-          </div>
-        ))}
-      </div>
-      <div className="site-footer__bottom mono">
+      {groups.length > 0 && (
+        <div className="footer-groups">
+          {groups.map((group) => (
+            <div className="footer-group" key={group.id}>
+              <h2>{group.title}</h2>
+              {group.links.map((link) => (
+                <a key={group.id + '-' + link.label} href={link.href}>{link.label}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} {siteName}</span>
-        <span>ИНФОРМАЦИЯ ОБНОВЛЯЕТСЯ ИЗ GOOGLE SHEETS</span>
-        <a href="#top">НАВЕРХ ↑</a>
+        <a href="#top">Наверх ↑</a>
       </div>
     </footer>
   );
