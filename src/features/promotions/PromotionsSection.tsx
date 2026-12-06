@@ -24,29 +24,29 @@ export function PromotionsSection() {
 
   return (
     <Section id="promotions" className="section promotions-section">
-      <SectionHeading index="03" eyebrow="ПРЕДЛОЖЕНИЯ" title={'Есть несколько\nприятных поводов.'}
-        description="Актуальные предложения кофейни." />
+      <SectionHeading title={'Есть несколько\nприятных поводов.'} />
       {showPromotions && (
         <>
           {!data && isLoading
-            ? <p className="content-disclaimer mono">ЗАГРУЗКА ПРЕДЛОЖЕНИЙ…</p>
+            ? <p className="content-disclaimer" role="status">Загружаем предложения…</p>
             : !data && error
-              ? <p className="content-disclaimer mono" role="status">ПРЕДЛОЖЕНИЯ ВРЕМЕННО НЕДОСТУПНЫ · ПОВТОРНАЯ ПОПЫТКА АВТОМАТИЧЕСКИ</p>
+              ? <p className="content-disclaimer" role="status">Не удалось загрузить предложения. Попробуйте немного позже.</p>
               : promotions.length === 0
-              ? <p className="content-disclaimer mono">СЕЙЧАС НЕТ ДЕЙСТВУЮЩИХ ПРЕДЛОЖЕНИЙ</p>
-              : <div className="promotion-list">
-                {promotions.map((promotion, index) => (
-                  <article className={"promotion-row" + (promotion.image_url ? " promotion-row--with-image" : "")} key={promotion.id}>
-                    <span className="promotion-row__index mono">{String(index + 1).padStart(2, '0')} / АКЦИЯ</span>
-                    {promotion.image_url && <RemoteImage src={promotion.image_url} alt={promotion.image_alt} label={promotion.title} className="promotion-row__image" />}
-                    <div className="promotion-row__main"><h3>{promotion.title}</h3><p>{promotion.description}</p></div>
-                    <span className="promotion-row__note mono">{promotion.start_date || promotion.end_date
-                      ? [promotion.start_date, promotion.end_date].filter(Boolean).join(' — ')
-                      : 'ПРЕДЛОЖЕНИЕ'}</span>
-                    <span className="promotion-row__arrow" aria-hidden="true">↗</span>
-                  </article>
-                ))}
-              </div>}
+                ? <p className="content-disclaimer">Сейчас нет действующих предложений.</p>
+                : <div className="promotion-list">
+                  {promotions.map((promotion) => (
+                    <article className={"promotion-row" + (promotion.image_url ? " promotion-row--with-image" : "")} key={promotion.id}>
+                      {promotion.image_url && <RemoteImage src={promotion.image_url} alt={promotion.image_alt} label={promotion.title} className="promotion-row__image" />}
+                      <div className="promotion-row__main"><h3>{promotion.title}</h3><p>{promotion.description}</p></div>
+                      {(promotion.start_date || promotion.end_date) && (
+                        <span className="promotion-row__note mono">
+                          {[promotion.start_date, promotion.end_date].filter(Boolean).join(' — ')}
+                        </span>
+                      )}
+                      <span className="promotion-row__arrow" aria-hidden="true">↗</span>
+                    </article>
+                  ))}
+                </div>}
         </>
       )}
     </Section>
