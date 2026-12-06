@@ -7,8 +7,6 @@ interface PlaceholderMediaProps {
 export function PlaceholderMedia({ label, alt, className = '' }: PlaceholderMediaProps) {
   return (
     <div className={`placeholder-media ${className}`} role="img"
-      aria-label={alt ?? label}>
-      <span className="placeholder-media__label" aria-hidden="true" />
-    </div>
+      aria-label={alt ?? label} />
   );
 }
