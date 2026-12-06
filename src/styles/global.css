@@ -1487,3 +1487,23 @@ a:focus-visible,
   .site-nav a::after { display: none; }
   .hero__actions { flex-wrap: wrap; align-items: center; }
 }
+
+/* CMS image slots: keep the original visual system and geometry. */
+.remote-image { position: relative; min-width: 0; min-height: 100%; overflow: hidden; }
+.remote-image img { display: block; width: 100%; height: 100%; min-height: inherit; object-fit: cover; }
+.hero__visual.remote-image { min-height: clamp(360px, 45vw, 570px); }
+.gallery-card__media.remote-image { min-height: clamp(260px, 34vw, 440px); }
+.gallery-card--2 .gallery-card__media.remote-image { min-height: clamp(220px, 29vw, 370px); margin-top: 48px; }
+.gallery-card--3 .gallery-card__media.remote-image { min-height: clamp(280px, 37vw, 470px); }
+.gallery-card--4 .gallery-card__media.remote-image { min-height: clamp(235px, 31vw, 390px); margin-top: 28px; }
+.menu-item__image { flex: 0 0 76px; width: 76px; height: 64px; min-height: 64px; }
+.menu-item__image img { width: 100%; height: 100%; object-fit: cover; }
+.promotion-row__image { width: 100px; height: 76px; min-height: 76px; }
+.promotion-row__image img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 600px) {
+  .hero__visual.remote-image { min-height: 350px; }
+  .gallery-card__media.remote-image,
+  .gallery-card--2 .gallery-card__media.remote-image,
+  .gallery-card--3 .gallery-card__media.remote-image,
+  .gallery-card--4 .gallery-card__media.remote-image { min-height: 310px; margin-top: 0; }
+}
