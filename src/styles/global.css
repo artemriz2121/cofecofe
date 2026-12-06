@@ -1507,3 +1507,7 @@ a:focus-visible,
   .gallery-card--3 .gallery-card__media.remote-image,
   .gallery-card--4 .gallery-card__media.remote-image { min-height: 310px; margin-top: 0; }
 }
+
+.promotion-row--with-image { grid-template-columns: 0.45fr 100px 1.4fr 0.8fr 24px; }
+@media (max-width: 820px) { .promotion-row--with-image { grid-template-columns: 0.4fr 84px 1.7fr 24px; } .promotion-row--with-image .promotion-row__note { display: none; } }
+@media (max-width: 600px) { .promotion-row--with-image { grid-template-columns: 76px minmax(0, 1fr) 22px; gap: 8px 12px; } .promotion-row--with-image .promotion-row__index { grid-column: 1 / -1; } .promotion-row--with-image .promotion-row__image { grid-row: span 2; width: 76px; height: 76px; } }
