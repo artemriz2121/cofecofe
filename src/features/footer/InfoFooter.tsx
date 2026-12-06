@@ -6,15 +6,19 @@ export function InfoFooter() {
   const { data } = useCms();
   const contacts = data?.contacts;
   const siteName = data?.settings.site_title || contacts?.name || brand.name;
-  const contactLinks = [
-    contacts?.phone && { label: contacts.phone, href: 'tel:' + contacts.phone.replace(/[^+\d]/g, '') },
-    contacts?.email && { label: contacts.email, href: 'mailto:' + contacts.email },
-    (contacts?.instagram || contacts?.telegram || contacts?.vk) && {
-      label: 'Социальные сети',
-      href: contacts.instagram || contacts.telegram || contacts.vk,
-    },
-    contacts?.address && contacts?.map_url && { label: contacts.address, href: contacts.map_url },
-  ].filter((link): link is { label: string; href: string } => Boolean(link));
+  const contactLinks: Array<{ label: string; href: string }> = [];
+
+  if (contacts?.phone) {
+    contactLinks.push({ label: contacts.phone, href: 'tel:' + contacts.phone.replace(/[^+\d]/g, '') });
+  }
+  if (contacts?.email) {
+    contactLinks.push({ label: contacts.email, href: 'mailto:' + contacts.email });
+  }
+  const socialUrl = contacts?.instagram || contacts?.telegram || contacts?.vk;
+  if (socialUrl) contactLinks.push({ label: 'Социальные сети', href: socialUrl });
+  if (contacts?.address && contacts?.map_url) {
+    contactLinks.push({ label: contacts.address, href: contacts.map_url });
+  }
 
   const groups = footerGroups
     .map((group) => ({
