@@ -72,7 +72,7 @@ export function MenuSection() {
     <Section id="menu" className="section menu-section">
       <SectionHeading index="05" eyebrow="ЧТО БУДЕТ НА СТОЛЕ" title="Меню — по настроению."
         description="Актуальные позиции и цены загружаются из Google Таблицы." />
-      {menuCategories ? (
+      {menuCategories && menuCategories.length > 0 ? (
         <>
           <p className="content-disclaimer content-disclaimer--dark mono">
             МЕНЮ ОБНОВЛЯЕТСЯ ИЗ GOOGLE SHEETS · ПРОВЕРКА КАЖДЫЕ 60 СЕКУНД
@@ -119,10 +119,12 @@ export function MenuSection() {
           </div>
         </>
       ) : (
-        <p className="content-disclaimer content-disclaimer--dark mono" role="status">
-          {isInitialLoadFailed
-            ? 'МЕНЮ ВРЕМЕННО НЕДОСТУПНО · ПОПРОБУЙТЕ ОБНОВИТЬ СТРАНИЦУ ПОЗЖЕ'
-            : 'ЗАГРУЗКА АКТУАЛЬНОГО МЕНЮ…'}
+        <p className="content-disclaimer content-disclaimer--dark mono" role="status" aria-live="polite">
+          {menuCategories && menuCategories.length === 0
+            ? 'МЕНЮ ПОКА ПУСТО · ПОЗИЦИИ НЕ ДОБАВЛЕНЫ В GOOGLE SHEETS'
+            : isInitialLoadFailed
+              ? 'МЕНЮ ВРЕМЕННО НЕДОСТУПНО · ПОВТОРНАЯ ПОПЫТКА АВТОМАТИЧЕСКИ ЧЕРЕЗ 60 СЕКУНД'
+              : 'ЗАГРУЗКА АКТУАЛЬНОГО МЕНЮ…'}
         </p>
       )}
     </Section>
