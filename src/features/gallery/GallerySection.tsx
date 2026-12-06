@@ -34,32 +34,30 @@ export function GallerySection() {
   return (
     <Section id="gallery" className="section gallery-section">
       <div className="gallery-section__heading-row">
-        <SectionHeading index="04" eyebrow="АТМОСФЕРА" title={'Сначала —\nощущение места.'}
-          description="Фотографии интерьера, напитков и деталей кофейни." />
+        <SectionHeading title={'Сначала —\nощущение места.'}
+          description="Интерьер, напитки и детали кофейни." />
         <div className="gallery-controls" aria-label="Управление фотолентой">
           <button type="button" onClick={() => moveTrack(-1)} aria-label="Предыдущие фотографии" aria-controls="gallery-track">←</button>
           <button type="button" onClick={() => moveTrack(1)} aria-label="Следующие фотографии" aria-controls="gallery-track">→</button>
         </div>
       </div>
       {!data && isLoading
-        ? <p className="gallery-hint mono">ЗАГРУЗКА ГАЛЕРЕИ…</p>
+        ? <p className="gallery-hint" role="status">Загружаем фотографии…</p>
         : !data && error
-          ? <p className="gallery-hint mono" role="status">ГАЛЕРЕЯ ВРЕМЕННО НЕДОСТУПНА · ПОВТОРНАЯ ПОПЫТКА АВТОМАТИЧЕСКИ</p>
+          ? <p className="gallery-hint" role="status">Не удалось загрузить фотографии. Попробуйте немного позже.</p>
           : items.length === 0
-          ? <p className="gallery-hint mono">ФОТОГРАФИИ ПОКА НЕ ДОБАВЛЕНЫ</p>
-          : <div className="gallery-track" id="gallery-track" ref={trackRef} tabIndex={0}
-              aria-label="Фотографии заведения" onKeyDown={handleTrackKeyDown}>
-            {items.map((item, index) => (
-              <article className={'gallery-card gallery-card--' + ((index % 4) + 1)} key={item.id}>
-                <RemoteImage src={item.image_url} alt={item.image_alt || item.title}
-                  label={PLACEHOLDER_LABELS[item.placeholder_key] || item.title}
-                  number={String(index + 1).padStart(2, '0')}
-                  className="gallery-card__media" />
-                <span className="gallery-card__caption mono">{item.title}</span>
-              </article>
-            ))}
-          </div>}
-      <p className="gallery-hint mono">ПРОКРУТИТЕ ЛЕНТУ · ИЛИ ИСПОЛЬЗУЙТЕ СТРЕЛКИ</p>
+            ? <p className="gallery-hint">Фотографии скоро появятся.</p>
+            : <div className="gallery-track" id="gallery-track" ref={trackRef} tabIndex={0}
+                aria-label="Фотографии заведения" onKeyDown={handleTrackKeyDown}>
+              {items.map((item, index) => (
+                <article className={'gallery-card gallery-card--' + ((index % 4) + 1)} key={item.id}>
+                  <RemoteImage src={item.image_url} alt={item.image_alt || item.title}
+                    label={PLACEHOLDER_LABELS[item.placeholder_key] || item.title}
+                    className="gallery-card__media" />
+                  <span className="gallery-card__caption">{item.title}</span>
+                </article>
+              ))}
+            </div>}
     </Section>
   );
 }
