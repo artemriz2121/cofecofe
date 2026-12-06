@@ -34,7 +34,7 @@ export function PromotionsSection() {
               ? <p className="content-disclaimer mono">СЕЙЧАС НЕТ ДЕЙСТВУЮЩИХ ПРЕДЛОЖЕНИЙ</p>
               : <div className="promotion-list">
                 {promotions.map((promotion, index) => (
-                  <article className="promotion-row" key={promotion.id}>
+                  <article className={"promotion-row" + (promotion.image_url ? " promotion-row--with-image" : "")} key={promotion.id}>
                     <span className="promotion-row__index mono">{String(index + 1).padStart(2, '0')} / АКЦИЯ</span>
                     {promotion.image_url && <RemoteImage src={promotion.image_url} alt={promotion.image_alt} label={promotion.title} className="promotion-row__image" />}
                     <div className="promotion-row__main"><h3>{promotion.title}</h3><p>{promotion.description}</p></div>
