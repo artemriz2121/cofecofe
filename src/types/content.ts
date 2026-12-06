@@ -4,7 +4,8 @@ export interface Promotion {
   title: string;
   description: string;
   note: string;
-  isDemo: boolean;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface MenuItem {
@@ -13,6 +14,8 @@ export interface MenuItem {
   description: string;
   price: number;
   marker?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface MenuCategory {
@@ -26,6 +29,7 @@ export interface GalleryItem {
   id: string;
   label: string;
   alt: string;
+  imageUrl?: string;
 }
 
 export interface FooterGroup {
