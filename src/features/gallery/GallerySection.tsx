@@ -41,9 +41,11 @@ export function GallerySection() {
           <button type="button" onClick={() => moveTrack(1)} aria-label="Следующие фотографии" aria-controls="gallery-track">→</button>
         </div>
       </div>
-      {!data && (isLoading || error)
+      {!data && isLoading
         ? <p className="gallery-hint mono">ЗАГРУЗКА ГАЛЕРЕИ…</p>
-        : items.length === 0
+        : !data && error
+          ? <p className="gallery-hint mono" role="status">ГАЛЕРЕЯ ВРЕМЕННО НЕДОСТУПНА · ПОВТОРНАЯ ПОПЫТКА АВТОМАТИЧЕСКИ</p>
+          : items.length === 0
           ? <p className="gallery-hint mono">ФОТОГРАФИИ ПОКА НЕ ДОБАВЛЕНЫ</p>
           : <div className="gallery-track" id="gallery-track" ref={trackRef} tabIndex={0}
               aria-label="Фотографии заведения" onKeyDown={handleTrackKeyDown}>
