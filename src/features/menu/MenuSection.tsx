@@ -42,63 +42,57 @@ export function MenuSection() {
 
   return (
     <Section id="menu" className="section menu-section">
-      <SectionHeading index="05" eyebrow="ЧТО БУДЕТ НА СТОЛЕ" title="Меню — по настроению."
-        description="Актуальные позиции и цены загружаются из Google Таблицы." />
+      <SectionHeading title="Меню — по настроению."
+        description="Кофе, напитки и блюда на каждый день." />
       {menuCategories && menuCategories.length > 0 ? (
-        <>
-          <p className="content-disclaimer content-disclaimer--dark mono">
-            МЕНЮ ОБНОВЛЯЕТСЯ ИЗ GOOGLE SHEETS · ПРОВЕРКА КАЖДЫЕ 60 СЕКУНД
-          </p>
-          <div className="menu-board">
-            <div className="menu-board__side">
-              <span className="mono">МЕНЮ / РАЗДЕЛЫ</span>
-              <p>Выберите раздел. Ассортимент и цены обновляются из таблицы владельца кофейни.</p>
-              <div className="menu-board__ornament" aria-hidden="true">✳</div>
-            </div>
-            <div className="menu-board__content">
-              <div className="menu-tabs" role="tablist" aria-label="Категории меню" onKeyDown={handleTabKeyDown}>
-                {menuCategories.map((category) => (
-                  <button key={category.id} type="button" role="tab" id={'tab-' + category.id}
-                    aria-selected={(currentCategory?.id ?? activeCategory) === category.id}
-                    aria-controls="menu-panel"
-                    tabIndex={(currentCategory?.id ?? activeCategory) === category.id ? 0 : -1}
-                    className={(currentCategory?.id ?? activeCategory) === category.id ? 'is-active' : ''}
-                    onClick={() => setActiveCategory(category.id)}>
-                    {category.label}
-                  </button>
-                ))}
-              </div>
-              {currentCategory && (
-                <div className="menu-panel" id="menu-panel" role="tabpanel" aria-labelledby={'tab-' + currentCategory.id}>
-                  <div className="menu-panel__intro"><h3>{currentCategory.label}</h3><p>{currentCategory.note}</p></div>
-                  <div className="menu-items">
-                    {currentCategory.items.map((item) => (
-                      <article className="menu-item" key={item.id}>
-                        {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.imageAlt} label={item.name} className="menu-item__image" />}
-                        <div className="menu-item__copy">
-                          <div className="menu-item__title-line">
-                            <h4>{item.name}</h4>
-                            {item.marker && <span className="menu-item__marker mono">{item.marker}</span>}
-                          </div>
-                          <p>{item.description}</p>
-                        </div>
-                        <span className="menu-item__price mono">{priceFormatter.format(item.price)}</span>
-                      </article>
-                    ))}
-                    {currentCategory.items.length === 0 && <p>В этой категории пока нет доступных позиций.</p>}
-                  </div>
-                </div>
-              )}
-            </div>
+        <div className="menu-board">
+          <div className="menu-board__side">
+            <p>Выберите то, что хочется сегодня.</p>
+            <div className="menu-board__ornament" aria-hidden="true">✳</div>
           </div>
-        </>
+          <div className="menu-board__content">
+            <div className="menu-tabs" role="tablist" aria-label="Категории меню" onKeyDown={handleTabKeyDown}>
+              {menuCategories.map((category) => (
+                <button key={category.id} type="button" role="tab" id={'tab-' + category.id}
+                  aria-selected={(currentCategory?.id ?? activeCategory) === category.id}
+                  aria-controls="menu-panel"
+                  tabIndex={(currentCategory?.id ?? activeCategory) === category.id ? 0 : -1}
+                  className={(currentCategory?.id ?? activeCategory) === category.id ? 'is-active' : ''}
+                  onClick={() => setActiveCategory(category.id)}>
+                  {category.label}
+                </button>
+              ))}
+            </div>
+            {currentCategory && (
+              <div className="menu-panel" id="menu-panel" role="tabpanel" aria-labelledby={'tab-' + currentCategory.id}>
+                <div className="menu-panel__intro"><h3>{currentCategory.label}</h3>{currentCategory.note && <p>{currentCategory.note}</p>}</div>
+                <div className="menu-items">
+                  {currentCategory.items.map((item) => (
+                    <article className="menu-item" key={item.id}>
+                      {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.imageAlt} label={item.name} className="menu-item__image" />}
+                      <div className="menu-item__copy">
+                        <div className="menu-item__title-line">
+                          <h4>{item.name}</h4>
+                          {item.marker && <span className="menu-item__marker mono">{item.marker}</span>}
+                        </div>
+                        {item.description && <p>{item.description}</p>}
+                      </div>
+                      <span className="menu-item__price mono">{priceFormatter.format(item.price)}</span>
+                    </article>
+                  ))}
+                  {currentCategory.items.length === 0 && <p>В этой категории пока нет позиций.</p>}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       ) : (
-        <p className="content-disclaimer content-disclaimer--dark mono" role="status" aria-live="polite">
+        <p className="content-disclaimer" role="status" aria-live="polite">
           {data && menuCategories?.length === 0
-            ? 'МЕНЮ ПОКА ПУСТО · ПОЗИЦИИ НЕ ДОБАВЛЕНЫ В GOOGLE SHEETS'
+            ? 'Меню пока не заполнено.'
             : error && !isLoading
-              ? 'МЕНЮ ВРЕМЕННО НЕДОСТУПНО · ПОВТОРНАЯ ПОПЫТКА АВТОМАТИЧЕСКИ ЧЕРЕЗ 60 СЕКУНД'
-              : 'ЗАГРУЗКА АКТУАЛЬНОГО МЕНЮ…'}
+              ? 'Не удалось загрузить меню. Попробуйте немного позже.'
+              : 'Загружаем меню…'}
         </p>
       )}
     </Section>
