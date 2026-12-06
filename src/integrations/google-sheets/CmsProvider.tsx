@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 const API_URL = import.meta.env.VITE_GOOGLE_SHEETS_API_URL
-  || 'https://script.google.com/macros/s/AKfycbzA-VBGFglN0gLyPFxTWQzoiBCkp83-mSFqj64NA8ZZQSo8L2iot8eu6ymH3_5s9vJC/exec';
+  || 'https://script.google.com/macros/s/AKfycbzJ1DmaF1atj2m7e-sHQP3rbLzlLGoxQPp9yNN_tVVIL1QCNC4tpmPy-wATdLwoxlRb/exec';
 const REFRESH_INTERVAL_MS = 60_000;
 const REQUEST_TIMEOUT_MS = 12_000;
 
