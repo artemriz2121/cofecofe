@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Section } from '../../components/layout/Section';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { brand } from '../../data/brand';
@@ -15,6 +15,7 @@ export function MenuSection() {
   const [menuCategories, setMenuCategories] = useState<MenuCategory[] | null>(null);
   const [activeCategory, setActiveCategory] = useState('');
   const [isInitialLoadFailed, setIsInitialLoadFailed] = useState(false);
+  const hasLoadedMenu = useRef(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -25,13 +26,12 @@ export function MenuSection() {
 
       if (!freshCategories) {
         // Keep already-loaded live data during background refresh failures.
-        setMenuCategories((current) => {
-          if (current === null) setIsInitialLoadFailed(true);
-          return current;
-        });
+        if (!hasLoadedMenu.current) setIsInitialLoadFailed(true);
         return;
       }
 
+      hasLoadedMenu.current = true;
+      setIsInitialLoadFailed(false);
       setMenuCategories(freshCategories);
       setActiveCategory((current) =>
         freshCategories.some((category) => category.id === current)
