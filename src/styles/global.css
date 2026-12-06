@@ -1090,3 +1090,46 @@ a:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Hero-only refinements — deliberately isolated from other sections. */
+.hero__copy {
+  min-width: 0;
+}
+
+.hero h1 {
+  text-wrap: balance;
+}
+
+.hero__lead {
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  row-gap: 16px;
+}
+
+.hero__actions .arrow-link,
+.hero__actions .hero__secondary-link {
+  min-height: 48px;
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(44px, 12.5vw, 72px);
+    text-wrap: pretty;
+  }
+
+  .hero__lead {
+    max-width: 36ch;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
