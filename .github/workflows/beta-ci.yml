@@ -1,0 +1,32 @@
+name: Beta typecheck and build
+
+on:
+  push:
+    branches:
+      - "beta/**"
+  pull_request:
+    branches:
+      - "cofecofe-fix-google-sheets-menu-sync"
+    paths:
+      - "src/**"
+      - "package.json"
+      - "tsconfig*.json"
+      - "vite.config.ts"
+      - ".github/workflows/beta-ci.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout beta source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
