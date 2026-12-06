@@ -1,8 +1,10 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useEffect, useState, type KeyboardEvent } from 'react';
 import { Section } from '../../components/layout/Section';
 import { SectionHeading } from '../../components/ui/SectionHeading';
-import { menuCategories } from '../../data/menu';
+import { menuCategories as fallbackMenuCategories } from '../../data/menu';
 import { brand } from '../../data/brand';
+import { fetchMenuFromGoogleSheets, MENU_REFRESH_INTERVAL_MS } from '../../integrations/google-sheets/menu';
+import type { MenuCategory } from '../../types/content';
 
 const priceFormatter = new Intl.NumberFormat('ru-RU', {
   style: 'currency',
@@ -11,7 +13,35 @@ const priceFormatter = new Intl.NumberFormat('ru-RU', {
 });
 
 export function MenuSection() {
-  const [activeCategory, setActiveCategory] = useState(menuCategories[0]?.id ?? 'coffee');
+  const [menuCategories, setMenuCategories] = useState<MenuCategory[]>(fallbackMenuCategories);
+  const [activeCategory, setActiveCategory] = useState(fallbackMenuCategories[0]?.id ?? 'coffee');
+  const [isUsingLiveData, setIsUsingLiveData] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const refreshMenu = async () => {
+      const freshCategories = await fetchMenuFromGoogleSheets();
+      if (!isMounted || !freshCategories?.length) return;
+
+      setMenuCategories(freshCategories);
+      setIsUsingLiveData(true);
+      setActiveCategory((current) =>
+        freshCategories.some((category) => category.id === current)
+          ? current
+          : freshCategories[0]?.id ?? current,
+      );
+    };
+
+    void refreshMenu();
+    const intervalId = window.setInterval(() => void refreshMenu(), MENU_REFRESH_INTERVAL_MS);
+
+    return () => {
+      isMounted = false;
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
   const currentCategory = menuCategories.find((category) => category.id === activeCategory) ?? menuCategories[0];
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -32,12 +62,14 @@ export function MenuSection() {
   return (
     <Section id="menu" className="section menu-section">
       <SectionHeading index="05" eyebrow="ЧТО БУДЕТ НА СТОЛЕ" title="Меню — по настроению."
-        description="Категории можно расширять через файл данных, не изменяя компонент." />
-      <p className="content-disclaimer content-disclaimer--dark mono">ДЕМОНСТРАЦИОННОЕ МЕНЮ · НАЗВАНИЯ, СОСТАВ И ЦЕНЫ НЕ ПОДТВЕРЖДЕНЫ</p>
+        description="Актуальные позиции и цены загружаются из Google Таблицы." />
+      <p className="content-disclaimer content-disclaimer--dark mono">
+        {isUsingLiveData ? 'МЕНЮ ОБНОВЛЯЕТСЯ ИЗ GOOGLE SHEETS · ПРОВЕРКА КАЖДЫЕ 60 СЕКУНД' : 'ЗАГРУЗКА МЕНЮ · ПОКАЗАНЫ РЕЗЕРВНЫЕ ДАННЫЕ ДО ОТВЕТА GOOGLE SHEETS'}
+      </p>
       <div className="menu-board">
         <div className="menu-board__side">
           <span className="mono">МЕНЮ / РАЗДЕЛЫ</span>
-          <p>Выберите раздел. Актуальный ассортимент и цены предоставит владелец кофейни.</p>
+          <p>Выберите раздел. Ассортимент и цены обновляются из таблицы владельца кофейни.</p>
           <div className="menu-board__ornament" aria-hidden="true">✳</div>
         </div>
         <div className="menu-board__content">
@@ -68,6 +100,7 @@ export function MenuSection() {
                     <span className="menu-item__price mono">{priceFormatter.format(item.price)}</span>
                   </article>
                 ))}
+                {currentCategory.items.length === 0 && <p>В этой категории пока нет доступных позиций.</p>}
               </div>
             </div>
           )}
